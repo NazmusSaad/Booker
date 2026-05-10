@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm --version)",
+      "PowerShell(Get-Command node -ErrorAction SilentlyContinue; $env:PATH -split \";\" | Where-Object { $_ -match \"node|npm\" })",
+      "PowerShell(Get-ChildItem \"$env:APPDATA\\\\nvm\" -ErrorAction SilentlyContinue | Select-Object Name; Get-ChildItem \"$env:LOCALAPPDATA\\\\nvm\" -ErrorAction SilentlyContinue | Select-Object Name; Test-Path \"$env:LOCALAPPDATA\\\\fnm\"; Get-ChildItem \"$env:USERPROFILE\\\\.volta\" -ErrorAction SilentlyContinue | Select-Object Name)",
+      "WebSearch",
+      "WebFetch(domain:www.prisma.io)",
+      "WebFetch(domain:www.npmjs.com)"
+    ]
+  }
+}

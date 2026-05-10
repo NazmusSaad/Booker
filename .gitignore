@@ -1,0 +1,36 @@
+# Next.js
+.next/
+out/
+next-env.d.ts
+
+# Dependencies
+node_modules/
+
+# Database
+*.db
+*.db-shm
+*.db-wal
+
+# Prisma migrations lock (keep migrations themselves)
+prisma/migrations/**/migration_lock.toml
+
+# Environment — commit .env.example, never .env
+.env
+.env.local
+.env.*.local
+
+# TypeScript
+*.tsbuildinfo
+
+# Build / test artifacts
+smoke.ts
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo

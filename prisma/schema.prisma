@@ -1,0 +1,44 @@
+datasource db {
+  provider = "sqlite"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Physician {
+  id        String     @id @default(cuid())
+  name      String
+  specialty String
+  bio       String?
+  slots     TimeSlot[]
+}
+
+model TimeSlot {
+  id          String    @id @default(cuid())
+  physicianId String
+  physician   Physician @relation(fields: [physicianId], references: [id])
+  startTime   DateTime
+  endTime     DateTime
+  booking     Booking?
+}
+
+model Booking {
+  id             String        @id @default(cuid())
+  timeSlotId     String        @unique
+  timeSlot       TimeSlot      @relation(fields: [timeSlotId], references: [id])
+  patientName    String
+  patientEmail   String
+  patientPhone   String
+  dateOfBirth    DateTime
+  reasonForVisit String
+  status         BookingStatus @default(PENDING)
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+}
+
+enum BookingStatus {
+  PENDING
+  CONFIRMED
+  CANCELLED
+}
