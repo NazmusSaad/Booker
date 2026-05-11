@@ -12,6 +12,7 @@ function formatDate(date: Date): string {
     weekday: "long",
     month: "long",
     day: "numeric",
+    year: "numeric",
   });
 }
 
