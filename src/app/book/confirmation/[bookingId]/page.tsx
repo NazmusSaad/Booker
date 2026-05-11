@@ -35,7 +35,7 @@ export default async function ConfirmationPage({ params }: Props) {
 
   return (
     <div>
-      <div className="mb-6 flex items-center gap-3">
+      <div className="mb-6 flex flex-wrap items-center gap-3">
         <h1 className="text-2xl font-bold text-gray-900">Booking received</h1>
         <BookingStatusBadge status={booking.status} />
       </div>
@@ -45,7 +45,7 @@ export default async function ConfirmationPage({ params }: Props) {
           <p className="text-xs font-semibold uppercase tracking-wide text-gray-400 mb-3">
             Appointment
           </p>
-          <p className="font-semibold text-gray-900">{physician.name}</p>
+          <p className="font-semibold text-gray-900 break-words">{physician.name}</p>
           <p className="text-sm text-blue-600 mt-0.5">{physician.specialty}</p>
           <p className="text-sm text-gray-600 mt-2">{formatDate(timeSlot.startTime)}</p>
           <p className="text-sm text-gray-600">
@@ -57,8 +57,10 @@ export default async function ConfirmationPage({ params }: Props) {
           <p className="text-xs font-semibold uppercase tracking-wide text-gray-400 mb-3">
             Patient
           </p>
-          <p className="text-sm text-gray-800 font-medium">{booking.patientName}</p>
-          <p className="text-sm text-gray-500 mt-0.5">{booking.patientEmail}</p>
+          <p className="text-sm text-gray-800 font-medium break-words">
+            {booking.patientName}
+          </p>
+          <p className="text-sm text-gray-500 mt-0.5 break-all">{booking.patientEmail}</p>
           <p className="text-sm text-gray-500">{booking.patientPhone}</p>
         </div>
 
@@ -66,19 +68,16 @@ export default async function ConfirmationPage({ params }: Props) {
           <p className="text-xs font-semibold uppercase tracking-wide text-gray-400 mb-1">
             Reason for visit
           </p>
-          <p className="text-sm text-gray-600">{booking.reasonForVisit}</p>
+          <p className="text-sm text-gray-600 break-words">{booking.reasonForVisit}</p>
         </div>
       </div>
 
-      <p className="mt-4 text-xs text-gray-400">
+      <p className="mt-4 text-xs text-gray-400 break-all">
         Reference: <span className="font-mono">{booking.id}</span>
       </p>
 
-      <div className="mt-8 flex gap-4">
-        <Link
-          href="/"
-          className="text-sm text-blue-600 hover:underline"
-        >
+      <div className="mt-8">
+        <Link href="/" className="text-sm text-blue-600 hover:underline">
           ← Book another appointment
         </Link>
       </div>

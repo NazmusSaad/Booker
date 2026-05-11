@@ -52,7 +52,7 @@ async function main() {
 
   for (const data of PHYSICIANS) {
     const slots = [];
-    for (let day = 0; day < 7; day++) {
+    for (let day = 0; day < 30; day++) {
       const date = new Date(today);
       date.setDate(today.getDate() + day);
       for (const hour of SLOT_HOURS) {
@@ -113,8 +113,8 @@ async function main() {
 
   console.log("\nSeed complete.");
   console.log(`  Physicians: ${createdPhysicians.length}`);
-  console.log(`  Slots per physician: 21 (7 days × 3 slots)`);
-  console.log(`  Total slots: ${createdPhysicians.length * 21}`);
+  console.log(`  Slots per physician: 90 (30 days × 3 slots)`);
+  console.log(`  Total slots: ${createdPhysicians.length * 90}`);
   console.log(`  Pre-seeded bookings: 2 (1 PENDING, 1 CONFIRMED)`);
 }
 

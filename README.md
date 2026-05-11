@@ -42,7 +42,7 @@ npm run dev
 Open [http://localhost:3000](http://localhost:3000).
 
 **Admin panel:** [http://localhost:3000/admin](http://localhost:3000/admin)  
-**Demo password:** `admin` (set in `.env` — change before sharing)
+**Demo password:** `admin` by default, or whatever you set as `ADMIN_PASSWORD` in `.env`.
 
 ---
 
@@ -59,9 +59,19 @@ Open [http://localhost:3000](http://localhost:3000).
 - **Booking detail (`/admin/bookings/[id]`)** — full patient and appointment information; confirm or cancel the booking inline
 - **Auth (`/admin/login`)** — password-protected; session stored in an HttpOnly cookie
 
+## Demo Flow
+
+1. Visit `/` and choose a physician.
+2. Select an available appointment slot.
+3. Fill out the patient details form.
+4. Submit the booking and view the confirmation page.
+5. Go to `/admin/login` and sign in with the demo password.
+6. Review the booking in `/admin`.
+7. Confirm or cancel the booking from the admin detail page.
+
 ### Data
 - 3 seeded physicians (Cardiology, General Practice, Dermatology)
-- 21 slots per physician across 7 days at 09:00, 11:00, and 14:00 (30-minute duration)
+- 90 slots per physician across 30 days at 09:00, 11:00, and 14:00 (30-minute duration); a production system would make this booking window configurable per physician
 - 2 pre-seeded bookings (one Pending, one Confirmed) so the admin view is populated on first run
 
 ---
@@ -103,10 +113,7 @@ Two layers protect against the same slot being booked twice:
 When a booking is cancelled, the `Booking` row is updated to `CANCELLED` but not deleted. Because of the `@unique` constraint on `timeSlotId`, that slot cannot be rebooked without an upsert pattern. For this scope, the simpler rule is: a cancelled slot stays locked. A production system would either delete the booking on cancellation (freeing the slot) or implement an explicit "reopen slot" admin action.
 
 ### Admin authentication
-Auth uses a single `ADMIN_PASSWORD` environment variable. On login, the server computes `sha256(ADMIN_PASSWORD)` using the Web Crypto API and stores it as an `HttpOnly` cookie. Middleware re-derives the hash on every `/admin/*` request and compares — no session store required. This is stateless, easy to explain, and appropriate for a demo. Limitations are noted below.
-
-### Prisma 7 + driver adapter
-Prisma 7 removed the embedded query engine binary and requires an explicit driver adapter. This project uses `@prisma/adapter-better-sqlite3` with `better-sqlite3` for all database access. Connection configuration lives in `prisma.config.ts` (introduced in Prisma 7) rather than the schema file.
+I added lightweight password-based protection for the admin routes so patient booking details are not publicly visible in the demo. This is intentionally simple for the work sample. In production, I would replace it with proper user accounts, role-based access control, session management, audit logging, and rate limiting.
 
 ---
 

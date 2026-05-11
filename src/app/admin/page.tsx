@@ -82,24 +82,28 @@ export default async function AdminPage({ searchParams }: Props) {
       {/* Booking table */}
       {bookings.length > 0 && (
         <div className="bg-white border border-gray-200 rounded-lg overflow-hidden">
-          <table className="w-full text-sm">
+          <table className="w-full text-sm table-fixed">
             <thead>
               <tr className="border-b border-gray-200 bg-gray-50">
-                <th className="text-left px-4 py-3 font-medium text-gray-600">Patient</th>
-                <th className="text-left px-4 py-3 font-medium text-gray-600">Physician</th>
-                <th className="text-left px-4 py-3 font-medium text-gray-600">Appointment</th>
-                <th className="text-left px-4 py-3 font-medium text-gray-600">Status</th>
-                <th className="px-4 py-3" />
+                <th className="w-[26%] text-left px-4 py-3 font-medium text-gray-600">Patient</th>
+                <th className="w-[22%] text-left px-4 py-3 font-medium text-gray-600">Physician</th>
+                <th className="w-[30%] text-left px-4 py-3 font-medium text-gray-600">Appointment</th>
+                <th className="w-[14%] text-left px-4 py-3 font-medium text-gray-600">Status</th>
+                <th className="w-[8%] px-4 py-3" />
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-100">
               {bookings.map((booking) => (
                 <tr key={booking.id} className="hover:bg-gray-50 transition-colors">
-                  <td className="px-4 py-3 font-medium text-gray-900">
-                    {booking.patientName}
+                  <td className="px-4 py-3 max-w-0">
+                    <span className="block truncate font-medium text-gray-900">
+                      {booking.patientName}
+                    </span>
                   </td>
-                  <td className="px-4 py-3 text-gray-600">
-                    {booking.timeSlot.physician.name}
+                  <td className="px-4 py-3 max-w-0">
+                    <span className="block truncate text-gray-600">
+                      {booking.timeSlot.physician.name}
+                    </span>
                   </td>
                   <td className="px-4 py-3 text-gray-600">
                     {formatDateTime(booking.timeSlot.startTime)}

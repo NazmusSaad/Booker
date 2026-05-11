@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getPhysician, getAvailableSlots } from "@/lib/actions/physicians";
-import SlotPicker from "@/components/SlotPicker";
+import DateTimePicker from "@/components/DateTimePicker";
 
 type Props = {
   params: Promise<{ id: string }>;
@@ -17,6 +17,13 @@ export default async function PhysicianPage({ params }: Props) {
 
   if (!physician) notFound();
 
+  // Serialize Date objects to ISO strings before passing to the client component.
+  const slotData = slots.map((s) => ({
+    id: s.id,
+    startTime: s.startTime.toISOString(),
+    endTime: s.endTime.toISOString(),
+  }));
+
   return (
     <div>
       <Link href="/" className="text-sm text-gray-500 hover:text-blue-600 transition-colors">
@@ -31,7 +38,7 @@ export default async function PhysicianPage({ params }: Props) {
         )}
       </div>
 
-      <SlotPicker slots={slots} />
+      <DateTimePicker slots={slotData} />
     </div>
   );
 }
